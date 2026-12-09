@@ -1,8 +1,14 @@
 import { useState } from 'react';
 import './ProductDetails.css';
+import ProductReviews from './ProductReviews';
 
 function ProductDetails({
   product,
+  reviews = [],
+  currentUser,
+  onOpenAuth,
+  onAddReview,
+  onDeleteReview,
   quantity,
   isCreating,
   isAdmin,
@@ -22,6 +28,23 @@ function ProductDetails({
   const [imageUrl, setImageUrl] = useState('');
 
   const isFormMode = isCreating || isEditing;
+
+  const productReviews = !isCreating && product
+    ? reviews.filter((r) => r.productId === product.id)
+    : [];
+
+  const reviewCount = productReviews.length;
+  const avgRating = reviewCount > 0
+    ? (productReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1).replace('.', ',')
+    : null;
+
+  const getWordForm = (n) => {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'оценка';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'оценки';
+    return 'оценок';
+  };
 
   const startEditing = () => {
     setBrand(product.brand || 'Чижик');
@@ -142,7 +165,7 @@ function ProductDetails({
                 required
               />
               <div className="details-rating">
-                <span className="star">★</span> 5,0 · <span>Режим редактора</span>
+                <span className="star">★</span> <span>Режим редактора</span>
               </div>
               <div className="details-desc-label">Описание</div>
               <textarea
@@ -157,7 +180,13 @@ function ProductDetails({
               <div className="details-brand">{product.brand || 'Чижик'}</div>
               <h1 className="details-title">{product.name}</h1>
               <div className="details-rating">
-                <span className="star">★</span> 4,9 · <span>120 оценок</span>
+                {reviewCount > 0 ? (
+                  <>
+                    <span className="star">★</span> {avgRating} · <span>{reviewCount} {getWordForm(reviewCount)}</span>
+                  </>
+                ) : (
+                  <span>Пока нет оценок</span>
+                )}
               </div>
               <div className="details-desc-label">Описание</div>
               <p className="details-desc">
@@ -221,6 +250,19 @@ function ProductDetails({
           )}
         </div>
       </div>
+
+      {!isFormMode && (
+        <ProductReviews
+          productId={product.id}
+          productReviews={productReviews}
+          reviewCount={reviewCount}
+          currentUser={currentUser}
+          isAdmin={isAdmin}
+          onOpenAuth={onOpenAuth}
+          onAddReview={onAddReview}
+          onDeleteReview={onDeleteReview}
+        />
+      )}
     </div>
   );
 }

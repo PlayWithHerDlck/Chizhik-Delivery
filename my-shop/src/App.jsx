@@ -11,6 +11,7 @@ import SidebarFilters from './Components/SidebarFilters';
 function App() {
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [showCart, setShowCart] = useState(false);
@@ -36,6 +37,7 @@ function App() {
 
   const apiUrl = 'http://localhost:5107/api/products';
   const ordersUrl = 'http://localhost:5107/api/orders';
+  const reviewsUrl = 'http://localhost:5107/api/reviews';
 
   useEffect(() => {
     document.body.setAttribute('data-theme', theme);
@@ -44,8 +46,16 @@ function App() {
 
   const loadProducts = () => {
     fetch(apiUrl)
-      .then((res) => res.json())
-      .then((data) => setProducts(data));
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setProducts(Array.isArray(data) ? data : []))
+      .catch(() => setProducts([]));
+  };
+
+  const loadReviews = () => {
+    fetch(reviewsUrl)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setReviews(Array.isArray(data) ? data : []))
+      .catch(() => setReviews([]));
   };
 
   const loadOrders = (userId) => {
@@ -54,12 +64,14 @@ function App() {
       return;
     }
     fetch(`${ordersUrl}?userId=${userId}`)
-      .then((res) => res.json())
-      .then((data) => setOrders(data));
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setOrders(Array.isArray(data) ? data : []))
+      .catch(() => setOrders([]));
   };
 
   useEffect(() => {
     loadProducts();
+    loadReviews();
   }, []);
 
   useEffect(() => {
@@ -108,6 +120,24 @@ function App() {
     }).then(() => {
       setSelectedProduct(null);
       loadProducts();
+    });
+  };
+
+  const handleAddReview = (reviewData) => {
+    fetch(reviewsUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(reviewData)
+    }).then(() => {
+      loadReviews();
+    });
+  };
+
+  const handleDeleteReview = (reviewId) => {
+    fetch(`${reviewsUrl}/${reviewId}`, {
+      method: 'DELETE'
+    }).then(() => {
+      loadReviews();
     });
   };
 
@@ -276,6 +306,11 @@ function App() {
         {selectedProduct || isCreating ? (
           <ProductDetails
             product={selectedProduct}
+            reviews={reviews}
+            currentUser={currentUser}
+            onOpenAuth={() => setSettingsModal({ open: true, tab: 'profile' })}
+            onAddReview={handleAddReview}
+            onDeleteReview={handleDeleteReview}
             quantity={selectedProduct ? getProductQuantity(selectedProduct.id) : 0}
             isCreating={isCreating}
             isAdmin={Boolean(currentUser?.isAdmin)}
@@ -295,6 +330,7 @@ function App() {
               <ProductCard
                 key={item.id}
                 product={item}
+                reviews={reviews}
                 quantity={getProductQuantity(item.id)}
                 onAddToCart={handleAddToCart}
                 onRemoveFromCart={handleRemoveFromCart}

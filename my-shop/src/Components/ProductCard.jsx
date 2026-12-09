@@ -1,6 +1,20 @@
 import './ProductCard.css';
 
-function ProductCard({ product, quantity, onAddToCart, onRemoveFromCart, onOpenDetails }) {
+function ProductCard({ product, reviews = [], quantity, onAddToCart, onRemoveFromCart, onOpenDetails }) {
+  const productReviews = reviews.filter((r) => r.productId === product.id);
+  const reviewCount = productReviews.length;
+  const avgRating = reviewCount > 0
+    ? (productReviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount).toFixed(1).replace('.', ',')
+    : null;
+
+  const getWordForm = (n) => {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'оценка';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'оценки';
+    return 'оценок';
+  };
+
   return (
     <div className="product-card" onClick={() => onOpenDetails(product)}>
       <div>
@@ -17,7 +31,13 @@ function ProductCard({ product, quantity, onAddToCart, onRemoveFromCart, onOpenD
           <div className="product-brand">{product.brand || 'Чижик'}</div>
           <div className="product-title">{product.name}</div>
           <div className="product-rating">
-            <span className="star">★</span> 4,9 · <span>120 оценок</span>
+            {reviewCount > 0 ? (
+              <>
+                <span className="star">★</span> {avgRating} · <span>{reviewCount} {getWordForm(reviewCount)}</span>
+              </>
+            ) : (
+              <span>Нет оценок</span>
+            )}
           </div>
         </div>
       </div>
