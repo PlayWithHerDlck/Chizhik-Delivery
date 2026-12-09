@@ -9,7 +9,7 @@ function Header({
   cartCount,
   onOpenCart,
   currentUser,
-  onOpenAuth,
+  onOpenSettings,
   onLogout,
   city,
   onChangeCity,
@@ -21,7 +21,7 @@ function Header({
 
   const handleProfileClick = () => {
     if (!currentUser) {
-      onOpenAuth();
+      onOpenSettings('profile');
     } else {
       setMenuOpen(!menuOpen);
     }
@@ -80,6 +80,11 @@ function Header({
           {cartCount > 0 && <span className="badge">{cartCount}</span>}
         </button>
 
+        <button className="nav-item" onClick={() => onOpenSettings('appearance')}>
+          <div className="nav-icon">⚙️</div>
+          <span>Настройки</span>
+        </button>
+
         <div className="account-wrapper">
           <button
             className={`account-card ${currentUser?.isAdmin ? 'active' : ''}`}
@@ -133,15 +138,15 @@ function Header({
                 className="dropdown-item"
                 style={{ marginTop: '8px' }}
                 onClick={() => {
-                  onOpenAuth();
+                  onOpenSettings('profile');
                   setMenuOpen(false);
                 }}
               >
                 <span>⚙️</span>
                 <div>
-                  <div className="dropdown-item-main">Настройки профиля</div>
+                  <div className="dropdown-item-main">Общие настройки</div>
                   <div className="dropdown-item-sub">
-                    Имя, аватарка и пароль
+                    Профиль, аватарка и тема
                   </div>
                 </div>
               </button>

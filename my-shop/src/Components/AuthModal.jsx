@@ -1,7 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './AuthModal.css';
 
-function AuthModal({ isOpen, onClose, currentUser, onAuthSuccess, onLogout }) {
+function AuthModal({
+  isOpen,
+  initialTab,
+  onClose,
+  currentUser,
+  onAuthSuccess,
+  onLogout,
+  theme,
+  setTheme
+}) {
+  const [activeTab, setActiveTab] = useState(initialTab || 'profile');
   const [isRegisterMode, setIsRegisterMode] = useState(false);
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
@@ -12,6 +22,12 @@ function AuthModal({ isOpen, onClose, currentUser, onAuthSuccess, onLogout }) {
   const [editAvatar, setEditAvatar] = useState(currentUser?.avatar || '👤');
   const [editPassword, setEditPassword] = useState('');
   const [savedNotify, setSavedNotify] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [isOpen, initialTab]);
 
   if (!isOpen) return null;
 
@@ -74,19 +90,55 @@ function AuthModal({ isOpen, onClose, currentUser, onAuthSuccess, onLogout }) {
     <div className="auth-backdrop" onClick={onClose}>
       <div className="auth-window" onClick={(e) => e.stopPropagation()}>
         <div className="auth-header">
-          <h3>
-            {currentUser
-              ? 'Настройки аккаунта'
-              : isRegisterMode
-                ? 'Регистрация'
-                : 'Вход в аккаунт'}
-          </h3>
+          <h3>Общие настройки</h3>
           <button className="auth-close" onClick={onClose}>
             ✕
           </button>
         </div>
 
-        {currentUser ? (
+        <div className="auth-tabs">
+          <button
+            type="button"
+            className={`auth-tab ${activeTab === 'appearance' ? 'active' : ''}`}
+            onClick={() => setActiveTab('appearance')}
+          >
+            🎨 Оформление
+          </button>
+          <button
+            type="button"
+            className={`auth-tab ${activeTab === 'profile' ? 'active' : ''}`}
+            onClick={() => setActiveTab('profile')}
+          >
+            👤 {currentUser ? 'Профиль' : 'Вход / Рег.'}
+          </button>
+        </div>
+
+        {activeTab === 'appearance' ? (
+          <div className="theme-settings-box">
+            <div className="auth-label">Тема интерфейса</div>
+            <div className="theme-cards-grid">
+              <button
+                type="button"
+                className={`theme-choice-card ${theme === 'light' ? 'selected' : ''}`}
+                onClick={() => setTheme('light')}
+              >
+                <span className="theme-emoji">☀️</span>
+                <span className="theme-name">Светлая</span>
+                <span className="theme-desc">Фирменный стиль Чижика</span>
+              </button>
+
+              <button
+                type="button"
+                className={`theme-choice-card ${theme === 'dark' ? 'selected' : ''}`}
+                onClick={() => setTheme('dark')}
+              >
+                <span className="theme-emoji">🌙</span>
+                <span className="theme-name">Тёмная</span>
+                <span className="theme-desc">Комфортно для глаз ночью</span>
+              </button>
+            </div>
+          </div>
+        ) : currentUser ? (
           <form onSubmit={handleSaveSettings} className="auth-form">
             <div className="profile-badge-info">
               <span>Логин: <strong>{currentUser.login}</strong></span>
@@ -148,10 +200,10 @@ function AuthModal({ isOpen, onClose, currentUser, onAuthSuccess, onLogout }) {
           </form>
         ) : (
           <>
-            <div className="auth-tabs">
+            <div className="sub-auth-switch">
               <button
                 type="button"
-                className={`auth-tab ${!isRegisterMode ? 'active' : ''}`}
+                className={`sub-switch-btn ${!isRegisterMode ? 'active' : ''}`}
                 onClick={() => {
                   setIsRegisterMode(false);
                   setErrorMsg('');
@@ -161,7 +213,7 @@ function AuthModal({ isOpen, onClose, currentUser, onAuthSuccess, onLogout }) {
               </button>
               <button
                 type="button"
-                className={`auth-tab ${isRegisterMode ? 'active' : ''}`}
+                className={`sub-switch-btn ${isRegisterMode ? 'active' : ''}`}
                 onClick={() => {
                   setIsRegisterMode(true);
                   setErrorMsg('');

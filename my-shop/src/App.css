@@ -1,3 +1,41 @@
+:root {
+  --bg-page: #f4efe6;
+  --bg-surface: #ffffff;
+  --bg-soft: #faf8f5;
+  --bg-chip: #f4efe6;
+  --bg-chip-hover: #e6dfd3;
+  --text-main: #1a1a1a;
+  --text-muted: #7a756d;
+  --border-color: #ede9e1;
+  --border-strong: #dfd6c7;
+  --header-bg: #ffdd00;
+  --header-text: #1a1a1a;
+  --header-icon-bg: #ffffff;
+  --green-main: #146c38;
+  --green-hover: #0e522a;
+  --green-soft: #f0fdf4;
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] {
+  --bg-page: #121417;
+  --bg-surface: #1d2025;
+  --bg-soft: #262a31;
+  --bg-chip: #2c313a;
+  --bg-chip-hover: #373d48;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-color: #2e333c;
+  --border-strong: #3a404b;
+  --header-bg: #1a1d22;
+  --header-text: #ffdd00;
+  --header-icon-bg: #262a31;
+  --green-main: #1ea355;
+  --green-hover: #168243;
+  --green-soft: rgba(30, 163, 85, 0.16);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,34 +44,9 @@
 }
 
 body {
-  background-color: #f4efe6;
-  color: #1a1a1a;
-}
-
-.filters-bar {
-  background-color: #ebe4d8;
-  padding: 12px 32px;
-  border-bottom: 1px solid #dfd6c7;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.filter-chip {
-  padding: 7px 14px;
-  border-radius: 10px;
-  border: none;
-  background: #ffffff;
-  color: #1a1a1a;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.filter-chip.active {
-  background: #146c38;
-  color: #ffffff;
-  font-weight: 600;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .container {
@@ -65,37 +78,144 @@ body {
   }
 }
 
-.admin-panel {
-  background: #ffffff;
-  padding: 20px;
-  border-radius: 16px;
-  margin-bottom: 28px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+[data-theme="dark"] .header {
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.admin-panel input {
-  padding: 10px 14px;
-  border: 1px solid #d6cfc2;
-  background-color: #ffffff;
-  color: #1a1a1a;
-  border-radius: 10px;
-  flex: 1;
-  min-width: 180px;
+[data-theme="dark"] .logo-text {
+  color: var(--header-text);
 }
 
-.admin-submit-btn {
-  padding: 10px 20px;
-  background-color: #146c38;
+[data-theme="dark"] .nav-item {
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .nav-icon,
+[data-theme="dark"] .account-card,
+[data-theme="dark"] .search-input {
+  background-color: var(--header-icon-bg);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .account-name,
+[data-theme="dark"] .product-price,
+[data-theme="dark"] .product-title,
+[data-theme="dark"] .details-title,
+[data-theme="dark"] .details-price,
+[data-theme="dark"] .details-desc-label,
+[data-theme="dark"] .sidebar-header h3,
+[data-theme="dark"] .cart-header h3,
+[data-theme="dark"] .orders-header h2,
+[data-theme="dark"] .auth-header h3,
+[data-theme="dark"] .dropdown-item-main,
+[data-theme="dark"] .cart-item-title,
+[data-theme="dark"] .order-number,
+[data-theme="dark"] .order-status-title,
+[data-theme="dark"] .order-product-name,
+[data-theme="dark"] .order-product-sum,
+[data-theme="dark"] .meta-value {
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .product-image,
+[data-theme="dark"] .details-image-box,
+[data-theme="dark"] .details-buy-card,
+[data-theme="dark"] .sidebar-drawer,
+[data-theme="dark"] .cart-drawer,
+[data-theme="dark"] .orders-window,
+[data-theme="dark"] .auth-window,
+[data-theme="dark"] .account-dropdown,
+[data-theme="dark"] .brand-item-btn,
+[data-theme="dark"] .back-btn,
+[data-theme="dark"] .edit-mode-btn,
+[data-theme="dark"] .order-meta-grid,
+[data-theme="dark"] .cart-item-img,
+[data-theme="dark"] .order-product-thumb {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dropdown-item,
+[data-theme="dark"] .sidebar-btn,
+[data-theme="dark"] .sidebar-search-input,
+[data-theme="dark"] .cart-item,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .order-product-row,
+[data-theme="dark"] .auth-input,
+[data-theme="dark"] .edit-brand,
+[data-theme="dark"] .edit-title,
+[data-theme="dark"] .edit-desc,
+[data-theme="dark"] .edit-price,
+[data-theme="dark"] .details-qty-controls,
+[data-theme="dark"] .profile-badge-info,
+[data-theme="dark"] .avatar-option {
+  background-color: var(--bg-soft);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .sidebar-close,
+[data-theme="dark"] .cart-close,
+[data-theme="dark"] .orders-close,
+[data-theme="dark"] .auth-close,
+[data-theme="dark"] .continue-btn,
+[data-theme="dark"] .orders-back-btn,
+[data-theme="dark"] .auth-tabs,
+[data-theme="dark"] .account-avatar,
+[data-theme="dark"] .brand-item-count {
+  background-color: var(--bg-chip);
+  color: var(--text-main);
+}
+
+[data-theme="dark"] .details-desc,
+[data-theme="dark"] .order-items-text {
+  color: #d1d5db;
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .sidebar-btn:hover,
+[data-theme="dark"] .brand-item-btn:hover,
+[data-theme="dark"] .order-product-row:hover,
+[data-theme="dark"] .account-card.active {
+  background-color: var(--green-soft);
+}
+
+[data-theme="dark"] .sidebar-btn.active,
+[data-theme="dark"] .brand-item-btn.active {
+  background-color: var(--green-main);
   color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
+}
+[data-theme="dark"] .qty-controls,
+[data-theme="dark"] .cart-item-qty {
+  background-color: var(--bg-soft);
+  border-color: var(--green-main);
 }
 
-.admin-submit-btn:hover {
-  background-color: #0e522a;
+[data-theme="dark"] .qty-value,
+[data-theme="dark"] .details-qty-value,
+[data-theme="dark"] .cart-item-qty span {
+  color: var(--text-main);
 }
+[data-theme="dark"] .sidebar-search-input:focus,
+[data-theme="dark"] .auth-input:focus,
+[data-theme="dark"] .edit-brand:focus,
+[data-theme="dark"] .edit-title:focus,
+[data-theme="dark"] .edit-desc:focus,
+[data-theme="dark"] .edit-price:focus {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--green-main);
+}
+[data-theme="dark"] .order-card.ready,
+[data-theme="dark"] .order-card.ready:hover,
+[data-theme="dark"] .delivery-tracker-box.ready,
+[data-theme="dark"] .theme-choice-card.selected,
+[data-theme="dark"] .sub-switch-btn.active {
+  background-color: var(--green-soft);
+  border-color: var(--green-main);
+  color: var(--text-main);
+}
+

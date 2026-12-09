@@ -15,9 +15,13 @@ function App() {
   const [showFilters, setShowFilters] = useState(false);
   const [showCart, setShowCart] = useState(false);
   const [showOrders, setShowOrders] = useState(false);
-  const [showAuth, setShowAuth] = useState(false);
+  const [settingsModal, setSettingsModal] = useState({ open: false, tab: 'profile' });
   const [sortOrder, setSortOrder] = useState('default');
   const [selectedBrand, setSelectedBrand] = useState('');
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('chizhik_theme') || 'light';
+  });
 
   const [currentUser, setCurrentUser] = useState(() => {
     const saved = localStorage.getItem('chizhik_user');
@@ -32,6 +36,11 @@ function App() {
 
   const apiUrl = 'http://localhost:5107/api/products';
   const ordersUrl = 'http://localhost:5107/api/orders';
+
+  useEffect(() => {
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem('chizhik_theme', theme);
+  }, [theme]);
 
   const loadProducts = () => {
     fetch(apiUrl)
@@ -105,7 +114,7 @@ function App() {
   const handleCreateOrder = (orderData) => {
     if (!currentUser) {
       setShowCart(false);
-      setShowAuth(true);
+      setSettingsModal({ open: true, tab: 'profile' });
       return false;
     }
 
@@ -209,7 +218,7 @@ function App() {
         cartCount={totalCartCount}
         onOpenCart={() => setShowCart(true)}
         currentUser={currentUser}
-        onOpenAuth={() => setShowAuth(true)}
+        onOpenSettings={(tab) => setSettingsModal({ open: true, tab })}
         onLogout={handleLogout}
         city={city}
         onChangeCity={handleChangeCity}
@@ -253,11 +262,14 @@ function App() {
 
       <AuthModal
         key={currentUser?.id || 'guest'}
-        isOpen={showAuth}
-        onClose={() => setShowAuth(false)}
+        isOpen={settingsModal.open}
+        initialTab={settingsModal.tab}
+        onClose={() => setSettingsModal({ ...settingsModal, open: false })}
         currentUser={currentUser}
         onAuthSuccess={handleAuthSuccess}
         onLogout={handleLogout}
+        theme={theme}
+        setTheme={setTheme}
       />
 
       <main className="container">
