@@ -1,6 +1,6 @@
 import './ProductCard.css';
 
-function ProductCard({ product, onAddToCart, onOpenDetails }) {
+function ProductCard({ product, quantity, onAddToCart, onRemoveFromCart, onOpenDetails }) {
   return (
     <div className="product-card" onClick={() => onOpenDetails(product)}>
       <div>
@@ -22,15 +22,27 @@ function ProductCard({ product, onAddToCart, onOpenDetails }) {
         </div>
       </div>
 
-      <button
-        className="add-btn"
-        onClick={(e) => {
-          e.stopPropagation();
-          onAddToCart(product);
-        }}
-      >
-        🛒 В корзину
-      </button>
+      {quantity > 0 ? (
+        <div className="qty-controls" onClick={(e) => e.stopPropagation()}>
+          <button className="qty-btn" onClick={() => onRemoveFromCart(product.id)}>
+            −
+          </button>
+          <span className="qty-value">{quantity} шт.</span>
+          <button className="qty-btn" onClick={() => onAddToCart(product)}>
+            +
+          </button>
+        </div>
+      ) : (
+        <button
+          className="add-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onAddToCart(product);
+          }}
+        >
+          🛒 В корзину
+        </button>
+      )}
     </div>
   );
 }

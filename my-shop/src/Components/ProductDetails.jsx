@@ -3,10 +3,12 @@ import './ProductDetails.css';
 
 function ProductDetails({
   product,
+  quantity,
   isCreating,
   isAdmin,
   onClose,
   onAddToCart,
+  onRemoveFromCart,
   onSaveNew,
   onUpdateProduct,
   onDeleteProduct
@@ -190,12 +192,31 @@ function ProductDetails({
             <div className="buy-card-content">
               <div className="details-price">{product.price} ₽</div>
               <div className="delivery-hint">Доставка от 30 минут · В наличии</div>
-              <button
-                className="details-action-btn"
-                onClick={() => onAddToCart(product)}
-              >
-                🛒 Добавить в корзину
-              </button>
+
+              {quantity > 0 ? (
+                <div className="details-qty-controls">
+                  <button
+                    className="details-qty-btn"
+                    onClick={() => onRemoveFromCart(product.id)}
+                  >
+                    −
+                  </button>
+                  <span className="details-qty-value">В корзине: {quantity} шт.</span>
+                  <button
+                    className="details-qty-btn"
+                    onClick={() => onAddToCart(product)}
+                  >
+                    +
+                  </button>
+                </div>
+              ) : (
+                <button
+                  className="details-action-btn"
+                  onClick={() => onAddToCart(product)}
+                >
+                  🛒 Добавить в корзину
+                </button>
+              )}
             </div>
           )}
         </div>

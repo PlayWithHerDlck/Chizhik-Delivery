@@ -95,3 +95,38 @@
 .add-btn:hover {
   background-color: #0e522a;
 }
+.qty-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 2px solid #146c38;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.qty-btn {
+  width: 34px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background-color: #146c38;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:hover {
+  background-color: #0e522a;
+}
+
+.qty-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #146c38;
+}

@@ -287,3 +287,35 @@
 .details-action-btn:hover {
   background-color: #0e522a;
 }
+.details-qty-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #faf8f5;
+  border: 2px solid #146c38;
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.details-qty-btn {
+  width: 44px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background-color: #146c38;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.details-qty-btn:hover {
+  background-color: #0e522a;
+}
+
+.details-qty-value {
+  font-size: 16px;
+  font-weight: 800;
+  color: #146c38;
+}

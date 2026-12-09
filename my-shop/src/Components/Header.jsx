@@ -7,17 +7,24 @@ function Header({
   showFilters,
   setShowFilters,
   cartCount,
-  isAdmin,
-  setIsAdmin,
+  onOpenCart,
+  currentUser,
+  onOpenAuth,
+  onLogout,
   city,
   onChangeCity,
-  onOpenCreate
+  onOpenCreate,
+  activeOrdersCount,
+  onOpenOrders
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleToggleRole = () => {
-    setIsAdmin(!isAdmin);
-    setMenuOpen(false);
+  const handleProfileClick = () => {
+    if (!currentUser) {
+      onOpenAuth();
+    } else {
+      setMenuOpen(!menuOpen);
+    }
   };
 
   return (
@@ -67,7 +74,7 @@ function Header({
           <span>{city}</span>
         </button>
 
-        <button className="nav-item">
+        <button className="nav-item" onClick={onOpenCart}>
           <div className="nav-icon">🛒</div>
           <span>Корзина</span>
           {cartCount > 0 && <span className="badge">{cartCount}</span>}
@@ -75,35 +82,71 @@ function Header({
 
         <div className="account-wrapper">
           <button
-            className={`account-card ${isAdmin ? 'active' : ''}`}
-            onClick={() => setMenuOpen(!menuOpen)}
+            className={`account-card ${currentUser?.isAdmin ? 'active' : ''}`}
+            onClick={handleProfileClick}
           >
-            <div className="account-avatar">{isAdmin ? '🛠️' : '👤'}</div>
+            <div className="account-avatar">
+              {currentUser ? currentUser.avatar : '🔒'}
+            </div>
             <div className="account-info">
               <span className="account-name">
-                {isAdmin ? 'Администратор' : 'Покупатель'}
+                {currentUser ? currentUser.displayName : 'Войти в аккаунт'}
               </span>
               <span className="account-sub">
-                {isAdmin ? 'Режим управления' : 'Быстрые действия'}
+                {!currentUser
+                  ? 'Вход и регистрация'
+                  : activeOrdersCount > 0
+                    ? `Активных заказов: ${activeOrdersCount}`
+                    : currentUser.isAdmin
+                      ? 'Администратор'
+                      : 'Покупатель'}
               </span>
             </div>
-            <span className={`account-arrow ${menuOpen ? 'open' : ''}`}>▼</span>
+            {currentUser && (
+              <span className={`account-arrow ${menuOpen ? 'open' : ''}`}>▼</span>
+            )}
           </button>
 
-                    {menuOpen && (
+          {currentUser && menuOpen && (
             <div className="account-dropdown">
-              <div className="dropdown-title">Быстрые действия</div>
-              <button className="dropdown-item" onClick={handleToggleRole}>
-                <span>🔄</span>
+              <div className="dropdown-title">Меню профиля</div>
+
+              <button
+                className="dropdown-item"
+                onClick={() => {
+                  onOpenOrders();
+                  setMenuOpen(false);
+                }}
+              >
+                <span>📦</span>
                 <div>
-                  <div className="dropdown-item-main">Смена аккаунта</div>
+                  <div className="dropdown-item-main">
+                    Мои заказы {activeOrdersCount > 0 && `(${activeOrdersCount})`}
+                  </div>
                   <div className="dropdown-item-sub">
-                    Переключить на «{isAdmin ? 'Покупатель' : 'Администратор'}»
+                    Отслеживание и история
                   </div>
                 </div>
               </button>
 
-              {isAdmin && (
+              <button
+                className="dropdown-item"
+                style={{ marginTop: '8px' }}
+                onClick={() => {
+                  onOpenAuth();
+                  setMenuOpen(false);
+                }}
+              >
+                <span>⚙️</span>
+                <div>
+                  <div className="dropdown-item-main">Настройки профиля</div>
+                  <div className="dropdown-item-sub">
+                    Имя, аватарка и пароль
+                  </div>
+                </div>
+              </button>
+
+              {currentUser.isAdmin && (
                 <button
                   className="dropdown-item"
                   style={{ marginTop: '8px' }}
@@ -121,9 +164,25 @@ function Header({
                   </div>
                 </button>
               )}
+
+              <button
+                className="dropdown-item"
+                style={{ marginTop: '8px' }}
+                onClick={() => {
+                  onLogout();
+                  setMenuOpen(false);
+                }}
+              >
+                <span>🚪</span>
+                <div>
+                  <div className="dropdown-item-main">Сменить / Выйти</div>
+                  <div className="dropdown-item-sub">
+                    Выйти из «{currentUser.login}»
+                  </div>
+                </div>
+              </button>
             </div>
           )}
-
         </div>
       </div>
     </header>
